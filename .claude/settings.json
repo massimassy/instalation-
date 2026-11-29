@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit(Experts/**)",
+      "Edit(Include/**)",
+      "Edit(Sets/**)",
+      "Write(Experts/**)",
+      "Write(Sets/**)",
+      "Edit(checks.md)",
+      "Edit(CLAUDE.md)",
+      "Edit(specs/**)",
+      "Write(specs/**)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(CLAUDE.local.md)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-mql5.sh\""
+          }
+        ]
+      }
+    ]
+  },
+  "outputStyle": "concis"
+}

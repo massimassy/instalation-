@@ -1,0 +1,13 @@
+# Secrets et réglages personnels
+CLAUDE.local.md
+.claude/settings.local.json
+.env
+*.key
+licence*.txt
+
+# Fichiers compilés et générés par MT5
+*.ex5
+*.ex4
+*.log
+Tester/
+Logs/
