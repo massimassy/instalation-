@@ -40,6 +40,15 @@ Exception : pour une petite correction évidente (faute de frappe, valeur par d�
 - Séparer le code en modules : SIGNAL (trouve l'entrée), FILTRE (contrôles avant d'entrer), LOT (taille), EXECUTION (ordres), SORTIE, JOURNAL.
 - Chaque décision importante passe par `Include/DecisionLog.mqh` avec sa raison, pour pouvoir retracer un trade à l'envers.
 
+## Contrôles automatiques des EA (à coller dans votre CLAUDE.md)
+À chaque EA MQL5 créé ou modifié, sans attendre de demande :
+1. Lancer l'agent `mql5-reviewer` puis `mql5-silent-failure-hunter` ; corriger directement les points CRITIQUE et ÉLEVÉ.
+2. Lancer le skill `/mql5-verification` ; ne livrer qu'une version VALIDÉE.
+3. Ajouter tout résultat de backtest à `optim/ledger.jsonl` selon `/mql5-optim-ledger`.
+4. Pour une grosse évolution, commencer par l'agent `mql5-planner`.
+Garde-fous absents (lot max, niveaux max, DD) : les signaler, ne jamais les ajouter sans demande.
+Version suivante : `Nom_vX.YY.mq5`, +0.01, CHANGELOG en tête, .set en UTF-16 LE.
+
 ## Leçons apprises
 <!-- Après chaque erreur ou correction, Claude ajoute ici UNE ligne qui l'aurait évitée. -->
 
